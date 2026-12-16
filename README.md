@@ -22,8 +22,8 @@ Then ask a question about a future event. Python 3 is used if present; otherwise
 
 1. Download `predictthefuture-skill.zip` from the [latest release](https://github.com/All-The-New/predictthefuture-skill/releases/latest).
 2. In claude.ai, open **Settings > Capabilities** and check that **Code execution and file creation** (called **Create and edit files** in newer layouts) is on.
-3. In the same place, turn on **Allow network egress** and add `gamma-api.polymarket.com` and `data-api.polymarket.com` as allowed domains (or allow all domains). On a Team or Enterprise plan, an owner sets this in **Organization settings > Capabilities**.
-4. Click **Plugins** in the sidebar, then **Add > Upload plugin**, and pick the zip. (Older layouts: **Customize > Skills > + > Upload a skill**.)
+3. In the same place, open **Allowed websites**, and under **Add a website** add `gamma-api.polymarket.com` and `data-api.polymarket.com` (keep "Standard download sites only" or allow all sites). On a Team or Enterprise plan, an owner sets this in **Organization settings > Capabilities**.
+4. Open **Plugins** (in the sidebar or in Settings), then **Add > Upload plugin**, and pick the zip. (Older layouts: **Customize > Skills > + > Upload a skill**.)
 
 Without network access the skill says live odds are unavailable and links Polymarket; it never guesses a number.
 

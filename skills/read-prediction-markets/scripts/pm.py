@@ -45,8 +45,8 @@ FAR_OFF_NOTE = "Far-off question: long shots tend to be priced too high, so smal
 NOT_ADVICE = "These are the crowd's chances on Polymarket, not advice, and not a prediction by us."
 CREDIT = "Odds from Polymarket, read live."
 ALLOW_HOSTS_HELP = ("Live odds need these two addresses allowed: gamma-api.polymarket.com and data-api.polymarket.com. "
-                    "In claude.ai: Settings > Capabilities, keep code execution on, turn on Allow network egress and "
-                    "add both as allowed domains (or allow all domains).")
+                    "In claude.ai: Settings > Capabilities > Allowed websites, add both under Add a website "
+                    "(code execution must be on).")
 
 # Questions on whether people die or are hurt (North Star rule). Matched on the title and outcome names.
 VIOLENCE = re.compile(
