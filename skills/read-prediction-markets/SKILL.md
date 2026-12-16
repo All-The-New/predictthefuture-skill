@@ -75,7 +75,7 @@ If the script exits with code 3, or `curl` fails, the agent cannot reach Polymar
 
 - Say plainly: "Live odds are unavailable right now, so I won't guess a number."
 - Link the market if you know it, or https://polymarket.com.
-- Show how to allow access: in claude.ai, **Settings > Capabilities**: keep code execution on, turn on **Allow network egress**, and add `gamma-api.polymarket.com` and `data-api.polymarket.com` as allowed domains (or allow all domains). In other agents, allow those two addresses.
+- Show how to allow access: in claude.ai, **Settings > Capabilities > Allowed websites**: add `gamma-api.polymarket.com` and `data-api.polymarket.com` under **Add a website** (code execution must be on). In other agents, allow those two addresses.
 - Never fall back to reading polymarket.com pages or to odds you remember.
 
 ## Privacy
