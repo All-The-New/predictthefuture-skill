@@ -170,7 +170,7 @@ class Network(unittest.TestCase):
     def test_only_two_hosts(self):
         for ok in ("https://gamma-api.polymarket.com/events?slug=x", "https://data-api.polymarket.com/v2/prices-history?x=1"):
             self.assertEqual(pm.check_url(ok), ok)
-        for bad in ("http://gamma-api.polymarket.com/events", "https://polymarket.com/event/x", "https://api.elections.kalshi.com/x",
+        for bad in ("http://gamma-api.polymarket.com/events", "https://polymarket.com/event/x", "https://api.other-venue.example/x",
                     "https://gamma-api.polymarket.com.evil.example/x", "https://user@gamma-api.polymarket.com/x",
                     "https://gamma-api.polymarket.com:8443/x"):
             with self.assertRaises(pm.Refused, msg=bad):
