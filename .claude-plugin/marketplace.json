@@ -1,0 +1,12 @@
+{
+  "name": "predictthefuture",
+  "owner": { "name": "All The New", "url": "https://predictthefuture.org" },
+  "metadata": { "description": "Predict The Future's free agent skill: live prediction-market odds, explained plainly." },
+  "plugins": [
+    {
+      "name": "predictthefuture",
+      "source": "./",
+      "description": "Read live prediction-market odds from Polymarket and explain them in plain words. Free, read-only, nothing stored."
+    }
+  ]
+}

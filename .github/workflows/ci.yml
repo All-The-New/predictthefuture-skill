@@ -1,0 +1,28 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Unit tests (offline, made-up markets)
+        run: python3 -m unittest discover -s tests -v
+      - name: Frontmatter, two-hosts-only and curl checks
+        run: python3 scripts/check.py
+      - name: Plugin validate (strict)
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate --strict .
+      - name: Build the claude.ai zip
+        run: bash scripts/build-zip.sh

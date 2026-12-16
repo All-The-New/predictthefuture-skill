@@ -1,0 +1,53 @@
+# Predict The Future agent skill
+
+A free skill that teaches an AI agent to read prediction markets live and explain the odds in plain words, the way [Predict The Future](https://predictthefuture.org) does.
+
+Ask your agent things like "What are the odds of a Fed rate cut in March?" or "How have the chances for the 2028 election changed this week?" It finds the market on Polymarket, fetches it live, explains the chance by question type, says how far to trust it (Market size, thin-market and far-off warnings), notes what moved, and credits and links Polymarket with the time it fetched.
+
+- **Read-only.** It never helps place bets or trades and never gives betting advice.
+- **Nothing stored.** Your agent contacts Polymarket directly at the moment you ask. Nothing passes through or is kept by Predict The Future.
+- **Two addresses only:** `gamma-api.polymarket.com` and `data-api.polymarket.com`, over HTTPS, no redirects, no cookies.
+- **No death or violence markets.** It does not give odds on whether people die or are hurt.
+
+## Install in Claude Code
+
+```
+/plugin marketplace add All-The-New/predictthefuture-skill
+/plugin install predictthefuture@predictthefuture
+```
+
+Then ask a question about a future event. Python 3 is used if present; otherwise the skill falls back to `curl`.
+
+## Install in claude.ai
+
+1. Download `predictthefuture-skill.zip` from the [latest release](https://github.com/All-The-New/predictthefuture-skill/releases/latest).
+2. In claude.ai, open **Settings > Capabilities** and turn on **Code execution and file creation**.
+3. In the same place, allow network access for `gamma-api.polymarket.com` and `data-api.polymarket.com` (or allow all domains).
+4. Open **Customize > Skills**, choose **+**, then **Upload a skill**, and pick the zip.
+
+Without network access the skill says live odds are unavailable and links Polymarket; it never guesses a number.
+
+## What's inside
+
+| Path | What it is |
+|---|---|
+| `skills/read-prediction-markets/SKILL.md` | The skill: rules and how to answer |
+| `skills/read-prediction-markets/references/` | How to explain each question type; Polymarket API notes |
+| `skills/read-prediction-markets/scripts/pm.py` | Standard-library Python: search, read, history |
+| `.claude-plugin/` | Claude Code plugin and marketplace files |
+
+The skill follows the open [Agent Skills](https://agentskills.io) format, so other agents that read it can use it too.
+
+## Data and terms
+
+Odds come from Polymarket's public API and belong to Polymarket. Other venues (Kalshi, Manifold, Metaculus, PredictIt) are named and linked only; this skill never calls their APIs. Odds are the crowd's chances, not advice.
+
+## Development
+
+```
+python3 -m unittest discover -s tests
+python3 scripts/check.py
+bash scripts/build-zip.sh
+```
+
+Made by All The New ([@allthenew](https://predictthefuture.org)). MIT license.
