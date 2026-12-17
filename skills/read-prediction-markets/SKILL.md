@@ -77,6 +77,7 @@ If the script exits with code 3, or `curl` fails, the agent cannot reach Polymar
 - Link the market if you know it, or https://polymarket.com.
 - Show how to allow access: in claude.ai, **Settings > Capabilities > Allowed websites**: add `gamma-api.polymarket.com` and `data-api.polymarket.com` under **Add a website** (code execution must be on). In other agents, allow those two addresses.
 - Never fall back to reading polymarket.com pages or to odds you remember.
+- Don't fill the gap with chances from elsewhere (news articles, web search, CME FedWatch or other venues). Those numbers are often days old and not live. You may name and link those sources so the user can check them.
 
 ## Privacy
 
