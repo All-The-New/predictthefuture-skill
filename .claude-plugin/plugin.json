@@ -1,10 +1,25 @@
 {
   "name": "predictthefuture",
+  "displayName": "Predict The Future",
   "version": "1.0.0",
   "description": "Read live prediction-market odds from Polymarket and explain them in plain words: the chance, the question type, how far to trust it and what moved. Free, read-only, nothing stored. By Predict The Future.",
-  "author": { "name": "All The New", "url": "https://predictthefuture.org" },
+  "author": {
+    "name": "All The New",
+    "url": "https://predictthefuture.org"
+  },
   "homepage": "https://predictthefuture.org/ai-agents/connect/",
   "repository": "https://github.com/All-The-New/predictthefuture-skill",
   "license": "MIT",
-  "keywords": ["prediction markets", "polymarket", "odds", "forecasting", "elections", "fed"]
+  "keywords": [
+    "prediction markets",
+    "polymarket",
+    "odds",
+    "forecasting",
+    "elections",
+    "fed"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://predictthefuture.org/ai-agents/connect/",
+  "supportUrl": "https://github.com/All-The-New/predictthefuture-skill/issues",
+  "privacyPolicyUrl": "https://github.com/All-The-New/predictthefuture-skill#privacy"
 }
