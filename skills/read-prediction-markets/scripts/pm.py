@@ -24,7 +24,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 GAMMA = "gamma-api.polymarket.com"
 DATA = "data-api.polymarket.com"
 ALLOWED_HOSTS = (GAMMA, DATA)

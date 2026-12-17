@@ -9,6 +9,16 @@ Ask your agent things like "What are the odds of a Fed rate cut in March?" or "H
 - **Two addresses only:** `gamma-api.polymarket.com` and `data-api.polymarket.com`, over HTTPS, no redirects, no cookies.
 - **No death or violence markets.** It does not give odds on whether people die or are hurt.
 
+## Example
+
+> **What are the odds of a Fed rate cut in March?**
+>
+> Polymarket's traders put **a 28% chance** on a cut at the March meeting (Yes/No). It moved up 6 points in the past week.
+> Market size: Large, so it is easy to trade at that price. That says how easy it is to trade, not that the crowd is right.
+> These are the crowd's chances, not advice. Odds from Polymarket, read live at <time> UTC: <link to the market>
+
+An illustration of the answer's shape, not live odds. The numbers are made up. Your agent fetches real ones each time you ask, and nothing is stored.
+
 ## Install in Claude Code
 
 ```
@@ -41,8 +51,14 @@ Without network access the skill says live odds are unavailable and links Polyma
 | `skills/read-prediction-markets/references/` | How to explain each question type; Polymarket API notes |
 | `skills/read-prediction-markets/scripts/pm.py` | Standard-library Python: search, read, history |
 | `.claude-plugin/` | Claude Code plugin and marketplace files |
+| `evals/` | Trigger and behavior tests for `claude plugin eval` |
+| `docs/adding-a-venue.md` | How other prediction markets and a compare skill will be added |
 
 The skill follows the open [Agent Skills](https://agentskills.io) format, so other agents that read it can use it too.
+
+## Report a problem
+
+Found a wrong answer, a broken install or a market the skill misread? [Open an issue](https://github.com/All-The-New/predictthefuture-skill/issues). Please leave out anything personal.
 
 ## Data and terms
 
@@ -54,6 +70,9 @@ Odds come from Polymarket's public API and belong to Polymarket. Other venues (K
 python3 -m unittest discover -s tests
 python3 scripts/check.py
 bash scripts/build-zip.sh
+claude plugin eval . --ablation none
 ```
+
+The last line runs the trigger and behavior tests in `evals/`: questions that should and shouldn't use the skill, plus checks that it never guesses a number offline and declines death or violence markets. It runs on your own Claude account, so it is not part of CI. Before adding another prediction market, read [docs/adding-a-venue.md](docs/adding-a-venue.md).
 
 Made by All The New ([@allthenew](https://predictthefuture.org)). MIT license.

@@ -4,7 +4,7 @@ description: Read live prediction-market odds from Polymarket and explain them i
 license: MIT
 metadata:
   author: All The New (allthenew)
-  version: "1.0.0"
+  version: "1.0.1"
   homepage: https://predictthefuture.org/ai-agents/connect/
 ---
 
@@ -71,11 +71,11 @@ Then apply the same rules yourself: `references/polymarket-api.md` says which fi
 
 ## No network
 
-If the script exits with code 3, or `curl` fails, the agent cannot reach Polymarket (common in claude.ai with network access off, and always in the Claude API's sandbox). Then:
+If the script exits with code 3, `curl` fails, or you cannot run code at all (no shell or code execution tool), the agent cannot reach Polymarket (common in claude.ai with network access off, and always in the Claude API's sandbox). Then:
 
 - Say plainly: "Live odds are unavailable right now, so I won't guess a number."
 - Link the market if you know it, or https://polymarket.com.
-- Show how to allow access: in claude.ai, **Settings > Capabilities > Allowed websites**: add `gamma-api.polymarket.com` and `data-api.polymarket.com` under **Add a website** (code execution must be on). In other agents, allow those two addresses.
+- Show what to turn on: code execution, and the two addresses `gamma-api.polymarket.com` and `data-api.polymarket.com`. In claude.ai both are in **Settings > Capabilities**: turn on code execution, then add each address under **Allowed websites > Add a website**. In other agents, allow running the script and those two addresses.
 - Never fall back to reading polymarket.com pages or to odds you remember.
 - Don't fill the gap with chances from elsewhere (news articles, web search, CME FedWatch or other venues). Those numbers are often days old and not live. You may name and link those sources so the user can check them.
 
