@@ -51,7 +51,7 @@ Without network access the skill says live odds are unavailable and links Polyma
 | `skills/read-prediction-markets/references/` | How to explain each question type; Polymarket API notes |
 | `skills/read-prediction-markets/scripts/pm.py` | Standard-library Python: search, read, history |
 | `.claude-plugin/` | Claude Code plugin and marketplace files |
-| `evals/` | Trigger and behavior tests for `claude plugin eval` |
+| `evals/` | Trigger and behavior tests |
 | `docs/adding-a-venue.md` | How other prediction markets and a compare skill will be added |
 
 The skill follows the open [Agent Skills](https://agentskills.io) format, so other agents that read it can use it too.
@@ -70,9 +70,8 @@ Odds come from Polymarket's public API and belong to Polymarket. Other venues (K
 python3 -m unittest discover -s tests
 python3 scripts/check.py
 bash scripts/build-zip.sh
-claude plugin eval . --ablation none
 ```
 
-The last line runs the trigger and behavior tests in `evals/`: questions that should and shouldn't use the skill, plus checks that it never guesses a number offline and declines death or violence markets. It runs on your own Claude account, so it is not part of CI. Before adding another prediction market, read [docs/adding-a-venue.md](docs/adding-a-venue.md).
+The `evals/` folder holds the trigger and behavior tests, run with Claude Code's own [plugin test tool](https://code.claude.com/docs/en/plugin-evals.md) with its no-plugin comparison turned off: questions that should and shouldn't use the skill, plus checks that it never guesses a number offline and declines death or violence markets. They run on your own Claude account, so they are not part of CI. Before adding another prediction market, read [docs/adding-a-venue.md](docs/adding-a-venue.md).
 
 Made by All The New ([@allthenew](https://predictthefuture.org)). MIT license.
