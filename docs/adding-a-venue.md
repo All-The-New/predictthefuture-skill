@@ -59,4 +59,4 @@ Add `skills/compare-prediction-markets/` to this plugin when there are two venue
 
 ## Shipping it
 
-Bump `version` in `.claude-plugin/plugin.json` and in `pm.py`, add trigger and behavior cases under `evals/`, run the tests and `claude plugin eval`, then publish a release with a new zip. The directory picks up new versions from the GitHub push webhook and scans each one.
+Bump `version` in `.claude-plugin/plugin.json` and in `pm.py`, add trigger and behavior cases under `evals/`, run the tests and the [plugin test tool](https://code.claude.com/docs/en/plugin-evals.md), then publish a release with a new zip. The directory picks up new versions from the GitHub push webhook and scans each one.
