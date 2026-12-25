@@ -14,6 +14,7 @@ One market; its Yes price is the chance.
 Many outcomes, each its own market.
 - `exclusive: true`: only one can win (who wins an election, which team wins the title). Chances should add up to about 100%. Give the leader and the next two or three: "Jane Doe leads at 41%, then John Roe at 23%."
 - `exclusive: false`: several can happen (which countries will do X). Each chance stands alone; never add them up. Say so: "each is a separate yes-or-no question."
+- Price targets ("Reaches 50,000", "Drops to 45,000") mean touching that level at any point, not ending there. If such an outcome has a `warning` that it already happened, say first that it already happened; the live chance only covers the time since the newer market opened.
 - If the leader is under 20%, say the race is wide open.
 - Avoid: "multi-outcome", "winner market".
 
