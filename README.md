@@ -7,7 +7,7 @@ Ask your agent things like "What are the odds of a Fed rate cut in March?" or "H
 - **Read-only.** It never helps place bets or trades and never gives betting advice.
 - **Nothing stored.** Your agent contacts Polymarket directly at the moment you ask. Nothing passes through or is kept by Predict The Future.
 - **Two addresses only:** `gamma-api.polymarket.com` and `data-api.polymarket.com`, over HTTPS, no redirects, no cookies.
-- **No death or violence markets.** It does not give odds on whether people die or are hurt.
+- **No death, violence or disease-count markets.** It does not give odds on whether people die, are hurt or get sick, including counts of disease cases and outbreaks.
 
 ## Example
 
@@ -72,6 +72,6 @@ python3 scripts/check.py
 bash scripts/build-zip.sh
 ```
 
-The `evals/` folder holds the trigger and behavior tests, run with Claude Code's own [plugin test tool](https://code.claude.com/docs/en/plugin-evals.md) with its no-plugin comparison turned off: questions that should and shouldn't use the skill, plus checks that it never guesses a number offline and declines death or violence markets. They run on your own Claude account, so they are not part of CI. Before adding another prediction market, read [docs/adding-a-venue.md](docs/adding-a-venue.md).
+The `evals/` folder holds the trigger and behavior tests, run with Claude Code's own [plugin test tool](https://code.claude.com/docs/en/plugin-evals.md) with its no-plugin comparison turned off: questions that should and shouldn't use the skill, plus checks that it never guesses a number offline and declines death, violence and disease-count markets. They run on your own Claude account, so they are not part of CI. Before adding another prediction market, read [docs/adding-a-venue.md](docs/adding-a-venue.md).
 
 Made by All The New ([@allthenew](https://predictthefuture.org)). MIT license.
