@@ -99,6 +99,18 @@ class Summaries(unittest.TestCase):
         self.assertEqual(s["settled_outcomes"], [{"label": "B", "result": "No"}])
         self.assertEqual(s["question_type"], "field")  # a many-market event stays a Field
 
+    def test_switched_off_duplicate_of_a_live_name_is_skipped(self):
+        e = event("Who will win the made-up race?", [market("Same Name", 0.01),
+                                                     market("Same Name", 0.49, active=False),
+                                                     market("Other Name", 0.3)])
+        s = pm.summarize_event(e, now=NOW)
+        self.assertEqual([(o["label"], o["chance_pct"]) for o in s["outcomes"]], [("Other Name", 30.0), ("Same Name", 1.0)])
+
+    def test_switched_off_name_listed_once_is_kept(self):
+        e = event("Who will win the made-up race?", [market("Only Once", 0.4, active=False), market("Other Name", 0.3)])
+        s = pm.summarize_event(e, now=NOW)
+        self.assertEqual([o["label"] for o in s["outcomes"]], ["Only Once", "Other Name"])
+
     def test_matchup(self):
         m = market(outcomes=["Hawks", "Owls"], prices=["0.64", "0.36"], question="Hawks vs. Owls")
         s = pm.summarize_event(event("Hawks vs. Owls", [m]), now=NOW)
