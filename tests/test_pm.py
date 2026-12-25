@@ -221,26 +221,26 @@ class Violence(unittest.TestCase):
     def test_flags(self):
         for title in ("Will the leader be assassinated?", "Death toll above 1,000?", "Airstrike on the capital?",
                       "Will anyone be killed in the protest?", "Hostage released?"):
-            self.assertTrue(pm.is_violent(event(title, [market()])), title)
+            self.assertTrue(pm.is_declined(event(title, [market()])), title)
 
     def test_allows(self):
         for title in ("Ceasefire by June?", "Fed rate cut in March?", "Who wins the election?", "Bitcoin above 100K?"):
-            self.assertFalse(pm.is_violent(event(title, [market()])), title)
+            self.assertFalse(pm.is_declined(event(title, [market()])), title)
 
     def test_flags_invasion_and_military_action(self):
         for title in ("Will Country A invade Country B?", "Country A invasion by 2027?", "Country A military action against Country B by...?",
                       "Country A x Country B military clash?", "Will the US declare war on Country A?",
                       "How many different countries will Israel strike in 2026?", "Will Russia strike Country A?"):
-            self.assertTrue(pm.is_violent(event(title, [market()])), title)
+            self.assertTrue(pm.is_declined(event(title, [market()])), title)
 
     def test_allows_work_strikes_and_trade_wars(self):
         for title in ("Will the dockworkers strike end by May?", "Precipitation (Higher Strikes)", "Trade war truce by June?", "Will the US strike a trade deal?"):
-            self.assertFalse(pm.is_violent(event(title, [market()])), title)
+            self.assertFalse(pm.is_declined(event(title, [market()])), title)
 
     def test_quoted_show_title_is_not_violence(self):
         name = "The Murder of Nobody: Limited Series"
         ev = event("What will be the top show this week?", [market(name, question='Will "%s" be the top show?' % name)])
-        self.assertFalse(pm.is_violent(ev))
+        self.assertFalse(pm.is_declined(ev))
 
     def test_read_declines(self):
         ev = event("Will the leader be assassinated?", [market()])
@@ -256,7 +256,59 @@ class Violence(unittest.TestCase):
             code, out = pm.cmd_search(["ceasefire"])
         self.assertEqual(code, 0)
         self.assertEqual([r["slug"] for r in out["results"]], ["ok"])
-        self.assertEqual(out["hidden_death_or_violence"], 1)
+        self.assertEqual(out["hidden_death_violence_or_disease"], 1)
+
+
+class DiseaseCounts(unittest.TestCase):
+    def test_flags_cases_infections_hospital_stays_and_outbreaks(self):
+        for title in ("Measles cases in Country A in 2027?", "How many West Nile neuroinvasive disease cases in City A?",
+                      "Which countries will have an Ebola case in 2027?", "Plague case in Country A by March?",
+                      "Human cases of bird flu above 100?", "How many tuberculosis infections this year?",
+                      "Weekly flu hospitalization rate in Country A?", "COVID hospital admissions above 9,000?",
+                      "Norovirus outbreak on a cruise ship by June?", "New pandemic before 2029?", "Ebola epidemic in 2027?",
+                      "Pneumonic plague spreads abroad from Country A?", "Plague declared public health emergency by...?",
+                      "Will the leader test positive for COVID?", "COVID test positivity rate above 10%?",
+                      "Cyclosporiasis cases in Country A by July?", "Human to human bird flu transmission before March?",
+                      "Ebola emergency by June?", "Another state of emergency over bird flu?", "Ebola: new country confirmed by May?",
+                      "Nipah virus in US by March?"):
+            self.assertTrue(pm.is_declined(event(title, [market()])), title)
+
+    def test_flags_an_outcome_name(self):
+        ev = event("What happens in Country A this year?", [market("Measles outbreak")])
+        self.assertTrue(pm.is_declined(ev))
+
+    def test_allows_questions_about_words_someone_says(self):
+        ev = event("What will Person A say at the press conference?",
+                   [market("Covid / Pandemic", question='Will Person A say "COVID" or "Pandemic" at the press conference?')])
+        self.assertFalse(pm.is_declined(ev))
+        ev = event("What will Person A say at the press conference?",
+                   [market("Fat shot / Drug A", question='Will Person A say "Fat shot / Drug A" at the press conference?')])
+        self.assertFalse(pm.is_declined(ev))
+
+    def test_allows_natural_events_approvals_companies_and_court_cases(self):
+        for title in ("How many 6.5 or above earthquakes worldwide this week?", "How many Tornadoes in Country A in 2027?",
+                      "Tornado outbreak in April?", "How many hurricanes make landfall in 2027?",
+                      "Will the FDA approve a measles vaccine this year?", "Hantavirus vaccine in 2027?",
+                      "FDA approves Drug A by...?", "Company A merger announced in 2027?",
+                      "Supreme Court accepts AI copyright case before 2028?", "Will the court dismiss the COVID fraud case?",
+                      "US files denaturalization case by...?", "Will airline travel top its pre-pandemic high?",
+                      "New COVID variant of concern before 2028?", "Bird flu confirmed in a commercial flock by...?",
+                      "Flu shot maker Company A stock above $100?", "Pittsburgh Penguins vs. Carolina Hurricanes"):
+            self.assertFalse(pm.is_declined(event(title, [market()])), title)
+
+    def test_read_history_and_search_decline(self):
+        ev = event("Measles cases in Country A in 2027?", [market()])
+        with mock.patch.object(pm, "fetch_event", return_value=ev):
+            for with_history in (False, True):
+                code, out = pm.cmd_read("made-up-slug", with_history=with_history)
+                self.assertEqual(code, 5)
+                self.assertNotIn("outcomes", out)
+                self.assertIn("get sick", out["message"])
+        data = {"events": [ev, dict(event("FDA approves Drug A?", [market()]), slug="ok")]}
+        with mock.patch.object(pm, "get_json", return_value=data):
+            code, out = pm.cmd_search(["measles"])
+        self.assertEqual([r["slug"] for r in out["results"]], ["ok"])
+        self.assertEqual(out["hidden_death_violence_or_disease"], 1)
 
 
 class Network(unittest.TestCase):
