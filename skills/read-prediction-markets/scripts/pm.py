@@ -24,7 +24,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 GAMMA = "gamma-api.polymarket.com"
 DATA = "data-api.polymarket.com"
 ALLOWED_HOSTS = (GAMMA, DATA)
@@ -288,14 +288,20 @@ def summarize_event(event, now=None):
     else:
         status = "open"
 
+    def label_of(m):
+        return plain_label((m.get("groupItemTitle") or m.get("question") or "").strip())
+
+    listed_live = {label_of(m) for m in markets if not m.get("closed") and m.get("active") is not False}
     live, settled = [], []
     for m in markets:
-        label = plain_label((m.get("groupItemTitle") or m.get("question") or "").strip())
+        label = label_of(m)
         if m.get("closed"):
             settled.append({"label": label, "result": winner_of(m)})
             continue
         if m.get("active") is False and yes_pct(m) is None:
             continue  # a never-opened placeholder slot
+        if m.get("active") is False and label in listed_live:
+            continue  # a switched-off second listing of a live name: its price is a default, not a traded one
         live.append((m, label))
 
     if len(markets) == 1:

@@ -33,7 +33,7 @@ Check before stating any chance:
 
 1. `closed` true on the event, or on every market: **resolved**. The result is the outcome whose price is 1 (or above 0.99). Report the result, never live odds.
 2. `endDate` in the past and no market `acceptingOrders`: **ended**, waiting on its result. Last prices are not a forecast.
-3. Otherwise **open**. Inside an open event, drop closed markets from the live list (they are settled answers, such as past meeting dates) and drop inactive markets with no price (placeholder slots).
+3. Otherwise **open**. Inside an open event, drop closed markets from the live list (they are settled answers, such as past meeting dates) and drop inactive markets with no price (placeholder slots). Also drop an inactive market (`active: false`) whose outcome name is also listed by an active, not closed market: its price is a default, not a traded one. Keep an inactive name that is listed only once.
 
 ## Market size levels
 

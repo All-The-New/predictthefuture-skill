@@ -4,7 +4,7 @@ description: Read live prediction-market odds from Polymarket and explain them i
 license: MIT
 metadata:
   author: All The New (allthenew)
-  version: "1.0.1"
+  version: "1.0.2"
   homepage: https://predictthefuture.org/ai-agents/connect/
 ---
 

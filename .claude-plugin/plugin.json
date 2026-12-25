@@ -1,7 +1,7 @@
 {
   "name": "predictthefuture",
   "displayName": "Predict The Future",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Read live prediction-market odds from Polymarket and explain them in plain words: the chance, the question type, how far to trust it and what moved. Free, read-only, nothing stored. By Predict The Future.",
   "author": {
     "name": "All The New",
