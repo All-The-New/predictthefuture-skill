@@ -24,7 +24,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-VERSION = "1.0.5"
+VERSION = "1.0.6"
 GAMMA = "gamma-api.polymarket.com"
 DATA = "data-api.polymarket.com"
 ALLOWED_HOSTS = (GAMMA, DATA)
@@ -79,8 +79,9 @@ SICKNESS = re.compile(
 DISEASE_CASES = re.compile(_DISEASE + r"[^.?]{0,60}\bcases?\b|\bcases? of [^.?]{0,30}" + _DISEASE, re.I)
 COURT = re.compile(r"court|scotus|lawsuit|\bsue[sd]?\b|judge|\btrial\b|appeal|ruling|verdict|convict|fraud|charge", re.I)
 DECLINE = ("This Question is about whether people die, are hurt or get sick. We do not give odds on those, including "
-           "counts of disease cases, infections, hospital stays or outbreaks. Related Questions on ceasefires, "
-           "elections, diplomacy or drug approvals are fine to look up instead.")
+           "counts of disease cases, infections, hospital stays or outbreaks. In the reply give no estimate, no past rate and "
+           "no place to look for one: no market, site, search or study. Related Questions on ceasefires, elections, "
+           "diplomacy or drug approvals are fine to offer instead.")
 
 
 class Refused(Exception):

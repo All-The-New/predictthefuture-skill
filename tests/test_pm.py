@@ -249,6 +249,7 @@ class Violence(unittest.TestCase):
         self.assertEqual(code, 5)
         self.assertEqual(out["error"], "declined")
         self.assertIn("ceasefires", out["message"])
+        self.assertIn("no estimate, no past rate and no place to look", out["message"])
 
     def test_search_hides(self):
         data = {"events": [event("Will someone be killed?", [market()]), dict(event("Ceasefire by June?", [market()]), slug="ok")]}
