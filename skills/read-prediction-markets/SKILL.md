@@ -75,7 +75,7 @@ If the script exits with code 3, `curl` fails, or you cannot run code at all (no
 
 - Say plainly: "Live odds are unavailable right now, so I won't guess a number."
 - Link the market if you know it, or https://polymarket.com.
-- Show what to turn on for the agent in use. It needs to run code and reach `gamma-api.polymarket.com` and `data-api.polymarket.com`.
+- Show what to turn on: code execution, and the two addresses `gamma-api.polymarket.com` and `data-api.polymarket.com`. **Always write out both addresses in your reply**, whatever the agent. Then add the step for the agent in use:
   - **claude.ai:** in **Settings > Capabilities**, turn on code execution, then add each address under **Allowed websites > Add a website**.
   - **ChatGPT:** if you see **Settings > Data controls > Work network access**, it controls whether code can reach the internet.
   - **Codex:** internet is off by default. Approve the request if Codex asks, or add `network_access = true` under `[sandbox_workspace_write]` in `config.toml` (this opens the internet to every command Codex runs there, not only these two addresses).
