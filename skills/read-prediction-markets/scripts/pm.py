@@ -24,7 +24,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 GAMMA = "gamma-api.polymarket.com"
 DATA = "data-api.polymarket.com"
 ALLOWED_HOSTS = (GAMMA, DATA)
@@ -50,7 +50,11 @@ NOT_ADVICE = "These are the crowd's chances on Polymarket, not advice, and not a
 CREDIT = "Odds from Polymarket, read live."
 ALLOW_HOSTS_HELP = ("Live odds need these two addresses allowed: gamma-api.polymarket.com and data-api.polymarket.com. "
                     "In claude.ai: Settings > Capabilities > Allowed websites, add both under Add a website "
-                    "(code execution must be on).")
+                    "(code execution must be on). "
+                    "In ChatGPT: if you see Settings > Data controls > Work network access, it controls whether code can "
+                    "reach the internet. "
+                    "In Codex: internet is off by default; approve the request if Codex asks, or set "
+                    "network_access = true under [sandbox_workspace_write] in config.toml.")
 
 # Questions on whether people die or are hurt (North Star rule). Matched on the title and outcome names.
 VIOLENCE = re.compile(

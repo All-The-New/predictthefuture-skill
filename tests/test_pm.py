@@ -339,6 +339,9 @@ class Network(unittest.TestCase):
         body = json.loads(out.getvalue())
         self.assertIn("unavailable", body["message"])
         self.assertIn("gamma-api.polymarket.com", body["help"])
+        self.assertIn("data-api.polymarket.com", body["help"])
+        for place in ("claude.ai", "ChatGPT", "Codex", "Work network access", "network_access = true"):
+            self.assertIn(place, body["help"])
 
 
 class Inputs(unittest.TestCase):

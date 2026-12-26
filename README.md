@@ -37,6 +37,34 @@ Then ask a question about a future event. Python 3 is used if present; otherwise
 
 Without network access the skill says live odds are unavailable and links Polymarket; it never guesses a number.
 
+## Install in ChatGPT
+
+Tested on ChatGPT Plus on 2026-12-25.
+
+1. Download `predictthefuture-skill.zip` from the [latest release](https://github.com/All-The-New/predictthefuture-skill/releases/latest).
+2. In ChatGPT, open **Plugins**, then **Skills**, **Add**, **Upload from your computer**, and pick the zip.
+3. Set thinking to **High** before you ask. It worked at High. At **Instant**, ChatGPT did not use the skill.
+
+Not tested: Free, Go, Pro, Business, Enterprise and Edu; the phone and desktop apps; the thinking levels between Instant and High.
+
+## Install in Codex
+
+```
+codex plugin marketplace add All-The-New/predictthefuture-skill
+codex plugin add predictthefuture@predictthefuture
+```
+
+Codex keeps internet access off by default, so the skill says live odds are unavailable until you allow it. Approve the request if Codex asks, or turn network access on in `config.toml` (see [OpenAI's page on approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security)):
+
+```toml
+[sandbox_workspace_write]
+network_access = true
+```
+
+That opens the internet to every command Codex runs in that mode, not only the skill's two addresses.
+
+Tested with Codex CLI 0.172.0 on 2026-12-25. Not tested: the Codex desktop app.
+
 ## Privacy
 
 - The skill sends only short topic keywords (for example `fed rate cut`) or a market's address to Polymarket's public data feeds, `gamma-api.polymarket.com` and `data-api.polymarket.com`. It never sends your messages, your name or anything else from the chat.
